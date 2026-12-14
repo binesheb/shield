@@ -78,3 +78,10 @@ Documentation changes may proceed safely. Production, credentials, personal data
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap baseline created; project-specific state remains NOT ASSESSED pending evidence-based review |
+
+
+## CI verification update — 2026-12-14
+
+- Security checks on commit `36ea5e22ec62571809625be70436530e4ffc5c22` passed: PowerShell parser and installer-structure checks succeeded (run [49343833563](https://github.com/binesheb/shield/actions/runs/49343833563)).
+- The same commit's full CI run [49343833567](https://github.com/binesheb/shield/actions/runs/49343833567) is still running at this review checkpoint; the Rust format job has failed. The previous full CI run also failed on a Windows path escape and YARA-X source type mismatch. Both compile errors were corrected in the new commit; format cleanup remains open.
+- [PR #10](https://github.com/binesheb/shield/pull/10) remains draft. Do not mark Windows build/release readiness complete until the full CI run passes and actual installer/service lifecycle testing is completed.
