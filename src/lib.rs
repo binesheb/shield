@@ -86,7 +86,7 @@ pub fn data_dir() -> PathBuf {
     #[cfg(windows)]
     {
         return PathBuf::from(
-            std::env::var("PROGRAMDATA").unwrap_or_else(|_| "C:\ProgramData".to_owned()),
+            std::env::var("PROGRAMDATA").unwrap_or_else(|_| r"C:\ProgramData".to_owned()),
         )
         .join("SHIELD");
     }
@@ -259,7 +259,7 @@ pub fn yara_scan(target: &Path, rules_dir: &Path) -> Result<Vec<YaraMatch>> {
         let source = fs::read_to_string(entry.path())
             .with_context(|| format!("reading YARA rule {}", entry.path().display()))?;
         compiler
-            .add_source(source)
+            .add_source(source.as_str())
             .with_context(|| format!("compiling YARA rule {}", entry.path().display()))?;
         rule_files += 1;
     }
