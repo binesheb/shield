@@ -129,10 +129,10 @@ function Ensure-Admin {
 }
 
 function Test-File {
-    param([switch]$DeveloperBuild)
-
-param(
-    [switch]$DeveloperBuild,[string]$Path,[string]$Description)
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string]$Description
+    )
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "[SHIELD] $Description is missing." }
     if ((Get-Item -LiteralPath $Path).Length -le 0) { throw "[SHIELD] $Description is empty." }
 }
