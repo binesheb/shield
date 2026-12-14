@@ -1,6 +1,6 @@
 # shield — Implementation Roadmap
 
-**Canonical engineering roadmap** · Review baseline: 2026-12-14 · Status: **NOT ASSESSED**
+**Canonical engineering roadmap** · Review baseline: 2026-12-14 · Status: **IN PROGRESS — installer validation finding identified**
 
 - Repository: `binesheb/shield`
 - Product scope, lifecycle, users, supported platforms, data classes and constraints: derive from PRD, README, source and deployment evidence. Unknowns remain NOT ASSESSED.
@@ -78,3 +78,16 @@ Documentation changes may proceed safely. Production, credentials, personal data
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap baseline created; project-specific state remains NOT ASSESSED pending evidence-based review |
+
+
+## Evidence-based security finding — 2026-12-14
+
+| ID | Severity | Finding | Evidence | Status | Tracking |
+|---|---|---|---|---|---|
+| SHIELD-SEC-001 | P1 | Installer provenance changes during UAC elevation | `installer/install.ps1` re-downloads the installer from mutable `main` in `Ensure-Admin`, even when `SHIELD_VERSION` selects a different release/tag. | OPEN — no fix claimed | https://github.com/binesheb/shield/issues/9 |
+
+## Installer defect corrected on review branch
+
+- Fixed a malformed duplicate PowerShell `param` declaration in `Test-File` that prevented reliable script parsing.
+- Added a Windows PowerShell parser/parameter-binding CI check.
+- Status: FIXED—UNVERIFIED until CI passes and a real Windows install path is exercised.
