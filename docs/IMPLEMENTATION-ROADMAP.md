@@ -90,4 +90,4 @@ Documentation changes may proceed safely. Production, credentials, personal data
 
 - Fixed a malformed duplicate PowerShell `param` declaration in `Test-File` that prevented reliable script parsing.
 - Added a Windows PowerShell parser/parameter-binding CI check.
-- Status: FIXED—UNVERIFIED until CI passes and a real Windows install path is exercised.
+- Status: VERIFIED for parser and Test-File behavior by GitHub Actions run 2 (https://github.com/binesheb/shield/actions/runs/49336373330). A full Windows release/service installation is still not verified.
